@@ -1,10 +1,12 @@
 from pydantic import BaseModel, Field
 from agents import Agent
+from agents import set_default_openai_api
+set_default_openai_api("chat_completions")  # Gemini supports Chat Completions, not OpenAI's Responses API
 import os
 from dotenv import load_dotenv
 load_dotenv(override=True)
 
-MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", "gpt-5.4-mini")
+MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", "gemini-3.6-flash")
 HOW_MANY_SEARCHES = int(os.getenv("HOW_MANY_SEARCHES", 5))
 
 

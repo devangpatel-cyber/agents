@@ -2,6 +2,8 @@ from contextlib import AsyncExitStack
 from .accounts_client import read_accounts_resource, read_strategy_resource
 from .tracers import make_trace_id
 from agents import Agent, Tool, Runner, OpenAIChatCompletionsModel, trace
+from agents import set_default_openai_api
+set_default_openai_api("chat_completions")  # Gemini supports Chat Completions, not OpenAI's Responses API
 from openai import AsyncOpenAI
 from dotenv import load_dotenv
 import os
@@ -64,7 +66,7 @@ async def get_researcher_tool(mcp_servers, model_name) -> Tool:
 
 
 class Trader:
-    def __init__(self, name: str, lastname="Trader", model_name="gpt-5.4-mini"):
+    def __init__(self, name: str, lastname="Trader", model_name="gemini-3.6-flash"):
         self.name = name
         self.lastname = lastname
         self.agent = None

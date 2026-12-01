@@ -7,7 +7,7 @@ import gradio as gr
 
 load_dotenv(override=True)
 
-MODEL_NAME = "gpt-5.4-mini"
+MODEL_NAME = "gemini-3.6-flash"
 
 openai = OpenAI()
 

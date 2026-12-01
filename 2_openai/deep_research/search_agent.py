@@ -1,9 +1,12 @@
-from agents import Agent, WebSearchTool, ModelSettings
+from agents import Agent, ModelSettings
+from gemini_search import web_search
+from agents import set_default_openai_api
+set_default_openai_api("chat_completions")  # Gemini supports Chat Completions, not OpenAI's Responses API
 from dotenv import load_dotenv
 import os
 
 load_dotenv(override=True)
-MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", "gpt-5.4-mini")
+MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", "gemini-3.6-flash")
 
 INSTRUCTIONS = """
 You are a research assistant. Given a search term, you search the web for that term and 
@@ -12,6 +15,6 @@ Capture the main points and be succinct. Reply only with the summary.
 """
 
 settings = ModelSettings(tool_choice="required")
-tools = [WebSearchTool()]
+tools = [web_search]
 
 search_agent = Agent(name="Search Agent", instructions=INSTRUCTIONS, tools=tools, model=MODEL_NAME, model_settings=settings)

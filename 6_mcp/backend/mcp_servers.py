@@ -2,6 +2,8 @@ import os
 from pathlib import Path
 from dotenv import load_dotenv
 from agents.mcp import MCPServerStdio, create_static_tool_filter
+from agents import set_default_openai_api
+set_default_openai_api("chat_completions")  # Gemini supports Chat Completions, not OpenAI's Responses API
 from .market import massive_api_key
 
 load_dotenv(override=True)

@@ -1,10 +1,12 @@
 from agents import Agent, function_tool, ModelSettings
+from agents import set_default_openai_api
+set_default_openai_api("chat_completions")  # Gemini supports Chat Completions, not OpenAI's Responses API
 from messenger import send_email, push
 import os
 from dotenv import load_dotenv
 load_dotenv(override=True)
 
-MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", "gpt-5.4-mini")
+MODEL_NAME = os.getenv("DEFAULT_MODEL_NAME", "gemini-3.6-flash")
 USE_EMAIL = os.getenv("USE_EMAIL", "true").lower() == "true"
 
 settings = ModelSettings(tool_choice="required")

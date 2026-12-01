@@ -3,6 +3,8 @@ from typing import List
 import asyncio
 from .tracers import LogTracer
 from agents import add_trace_processor
+from agents import set_default_openai_api
+set_default_openai_api("chat_completions")  # Gemini supports Chat Completions, not OpenAI's Responses API
 from .market import is_market_open
 from dotenv import load_dotenv
 import os
@@ -20,15 +22,15 @@ lastnames = ["Patience", "Bold", "Systematic", "Crypto"]
 
 if USE_MANY_MODELS:
     model_names = [
-        "gpt-5.5",
+        "gemini-3.6-flash",
         "deepseek-v4-flash",
-        "gemini-3.5-flash",
+        "gemini-3.6-flash",
         "grok-4.3",
     ]
-    short_model_names = ["GPT 5.5", "DeepSeek V4", "Gemini 3.5 Flash", "Grok 4.3"]
+    short_model_names = ["Gemini 3.6 Flash", "DeepSeek V4", "Gemini 3.5 Flash", "Grok 4.3"]
 else:
-    model_names = ["gpt-5.4-mini"] * 4
-    short_model_names = ["GPT 5.4 mini"] * 4
+    model_names = ["gemini-3.6-flash"] * 4
+    short_model_names = ["Gemini 3.6 Flash"] * 4
 
 
 def create_traders() -> List[Trader]:

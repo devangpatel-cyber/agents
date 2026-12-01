@@ -1,4 +1,6 @@
 from agents import TracingProcessor, Trace, Span
+from agents import set_default_openai_api
+set_default_openai_api("chat_completions")  # Gemini supports Chat Completions, not OpenAI's Responses API
 from .database import write_log
 import secrets
 import string
